@@ -1,9 +1,38 @@
-<video 
-    src="videos/-849196469952410581.MP4" 
-    controls 
-    width="100%" 
-    playsinline
-    muted
-    autoplay>
-    Ваш браузер не поддерживает тег video.
-</video>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моё видео</title>
+</head>
+<body>
+    <!-- Если видео загружено в репозиторий -->
+    <video 
+        id="videos"
+        src="videos/-849196469952410581.MP4" 
+        autoplay 
+        muted 
+        playsinline
+        controls
+        style="width: 100%; max-width: 800px;">
+    </video>
+
+    <!-- ИЛИ, если используется iframe (YouTube/Bilibili и т.д.) -->
+    <!-- <iframe src="..." allow="autoplay; fullscreen" style="width:100%; height:400px;"></iframe> -->
+
+    <script>
+        const video = document.getElementById('myVideo');
+        if (video) {
+            // Включаем звук при первом клике/касании
+            const enableSound = () => {
+                video.muted = false;
+                video.play().catch(e => console.log("Возобновление не удалось:", e));
+                document.removeEventListener('click', enableSound);
+                document.removeEventListener('touchstart', enableSound);
+            };
+            document.addEventListener('click', enableSound);
+            document.addEventListener('touchstart', enableSound);
+        }
+    </script>
+</body>
+</html>
