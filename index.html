@@ -1,37 +1,9 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Видео</title>
-</head>
-<body>
-    <video 
-        id="myVideo"
-        src="ваш_файл_видео.mp4" 
-        autoplay 
-        muted 
-        playsinline
-        loop
-        style="width: 100%; max-width: 800px;">
-    </video>
-
-    <script>
-        const video = document.getElementById('myVideo');
-
-        // Попытка запустить тихое воспроизведение (некоторые браузеры могут требовать явного вызова)
-        video.play().catch(err => console.log('Ошибка тихого автовоспроизведения:', err));
-
-        // Ключевой момент: прослушивание первого взаимодействия пользователя со страницей (клик, касание, нажатие клавиши)
-        document.addEventListener('click', enableSound, { once: true });
-        document.addEventListener('touchstart', enableSound, { once: true });
-        document.addEventListener('keydown', enableSound, { once: true });
-
-        function enableSound() {
-            video.muted = false; // Отключение беззвучного режима
-            // Если после отключения звука воспроизведение приостановилось, немедленно возобновляем
-            video.play().catch(err => console.log('Возобновление воспроизведения не удалось:', err));
-        }
-    </script>
-</body>
-</html>
+<video 
+    src="videos/myvideo.mp4" 
+    controls 
+    width="100%" 
+    playsinline
+    muted
+    autoplay>
+    Ваш браузер не поддерживает тег video.
+</video>
